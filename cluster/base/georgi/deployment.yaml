@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: georgi
-        image: georgizahariev/portfolio:0.0.7
+        image: georgizahariev/portfolio:0.0.8
         ports:
         - containerPort: 8080
           name: http

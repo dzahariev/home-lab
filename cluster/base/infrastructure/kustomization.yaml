@@ -6,3 +6,4 @@ resources:
 - cert-manager.yaml
 - cluster-issuer.yaml
 - argocd-ingress.yaml
+- traefik-config.yaml

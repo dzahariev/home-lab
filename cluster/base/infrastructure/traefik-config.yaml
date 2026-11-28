@@ -1,0 +1,11 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    service:
+      spec:
+        # Preserve the client source IP through ServiceLB so Traefik's X-Forwarded-For carries the real visitor IP
+        externalTrafficPolicy: Local

@@ -89,6 +89,7 @@ Security is handled externally at the ingress/TLS layer. Individual applications
 | [cluster/base/infrastructure/cert-manager.yaml](cluster/base/infrastructure/cert-manager.yaml) | cert-manager namespace placeholder (actual install via bootstrap.sh) |
 | [cluster/base/infrastructure/cluster-issuer.yaml](cluster/base/infrastructure/cluster-issuer.yaml) | Let's Encrypt prod ClusterIssuer with HTTP-01 solver |
 | [cluster/base/infrastructure/argocd-ingress.yaml](cluster/base/infrastructure/argocd-ingress.yaml) | Ingress for ArgoCD UI |
+| [cluster/base/infrastructure/traefik-config.yaml](cluster/base/infrastructure/traefik-config.yaml) | K3s Traefik HelmChartConfig (`externalTrafficPolicy: Local` to preserve client IPs) |
 | [cluster/base/bento/](cluster/base/bento/) | PDF generation service (bentopdf-simple) |
 | [cluster/base/calibre/](cluster/base/calibre/) | E-book management (Calibre web) |
 | [cluster/base/changedetection/](cluster/base/changedetection/) | Web page change monitoring |
@@ -359,6 +360,7 @@ SSHPASS="x" REMOTE_USER="x" REMOTE_HOST="x" REMOTE_BASE="/x" LOCAL_BASE="/x" ./c
 - **ArgoCD in insecure mode**: `server.insecure: "true"` in argocd-cmd-params-cm. TLS is terminated by Traefik ingress, not ArgoCD itself. Do not "fix" by enabling ArgoCD TLS.
 - **Base manifests use example.com hostnames**: All ingress rules in `cluster/base/` use `*.example.com`. The overlay patches these to `*.zahariev.com`. Do not change base hostnames directly.
 - **Traefik is the ingress class, not nginx**: Despite K3s docs mentioning nginx, this cluster uses `ingressClassName: traefik` (K3s default). Do not add nginx ingress controller.
+- **Traefik Service uses `externalTrafficPolicy: Local`**: Set via the `traefik` HelmChartConfig in `kube-system` so ServiceLB does not SNAT the client IP. Without it, Traefik sees `10.42.0.1` and `X-Forwarded-For` loses the real visitor IP. Add further Traefik chart values to this same HelmChartConfig (only one may exist), under `service.spec.*` (Traefik chart v40+).
 - **ServerSideApply enabled globally**: The ApplicationSet uses `ServerSideApply=true` sync option. This avoids field ownership conflicts but means `kubectl apply` from CLI may conflict.
 - **Dashboard fetches content via git init-container**: The dashboard pod uses a git sparse-checkout init container to pull `cluster/base/dashboard/www/` content at startup. Content changes require pod restart (handled by ArgoCD).
 - **No secrets in git**: Secrets are managed via a manual `.env` file + undocumented `secrets.sh` script. The `.env` file format is `secret-name/key:value`. There is no external secrets operator.
