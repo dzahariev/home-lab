@@ -68,6 +68,7 @@ spec:
         - "-config.file=/etc/promtail/promtail.yaml"
         - "-config.expand-env=true"
         - "-log.level=error"
+        - "-file-watch.max_poll_frequency=5s"
         env:
         - name: HOSTNAME
           valueFrom:
