@@ -19,6 +19,9 @@ spec:
       containers:
       - name: kube-state-metrics
         image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0
+        args:
+        - "--legacy_stderr_threshold_behavior=false"
+        - "--stderrthreshold=ERROR"
         ports:
         - containerPort: 8080
           name: metrics

@@ -66,6 +66,15 @@ rules:
 - apiGroups: [ policy ]
   resources: [ poddisruptionbudgets ]
   verbs: [ list, watch ]
+- apiGroups: [ discovery.k8s.io ]
+  resources: [ endpointslices ]
+  verbs: [ list, watch ]
+- apiGroups: [ coordination.k8s.io ]
+  resources: [ leases ]
+  verbs: [ list, watch ]
+- apiGroups: [ admissionregistration.k8s.io ]
+  resources: [ mutatingadmissionpolicies, mutatingadmissionpolicybindings, mutatingwebhookconfigurations, validatingadmissionpolicies, validatingadmissionpolicybindings, validatingwebhookconfigurations ]
+  verbs: [ list, watch ]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding

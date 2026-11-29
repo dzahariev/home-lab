@@ -24,6 +24,7 @@ spec:
         - "--path.procfs=/host/proc"
         - "--path.sysfs=/host/sys"
         - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+        - "--log.level=error"
         ports:
         - containerPort: 9100
           hostPort: 9100

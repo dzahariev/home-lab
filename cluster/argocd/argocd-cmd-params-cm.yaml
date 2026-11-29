@@ -5,3 +5,9 @@ metadata:
   namespace: argocd
 data:
   server.insecure: "true"
+  server.log.level: error
+  controller.log.level: error
+  reposerver.log.level: error
+  applicationsetcontroller.log.level: error
+  notificationscontroller.log.level: error
+  dexserver.log.level: error

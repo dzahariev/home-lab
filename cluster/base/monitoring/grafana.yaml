@@ -69,6 +69,8 @@ spec:
               key: admin-password
         - name: GF_SERVER_ROOT_URL
           value: "https://grafana.example.com"
+        - name: GF_LOG_LEVEL
+          value: "error"
         volumeMounts:
         - name: datasources
           mountPath: /etc/grafana/provisioning/datasources
