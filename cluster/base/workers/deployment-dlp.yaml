@@ -21,7 +21,7 @@ spec:
         node-role.kubernetes.io/storage: "true"
       containers:
       - name: dlp-worker
-        image: dzahariev/dlp-worker:2.1
+        image: dzahariev/dlp-worker:2.2
         volumeMounts:
         - name: tasks
           mountPath: /tasks
