@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-ARGOCD_VERSION="v3.6.3"
+ARGOCD_VERSION="v3.6.4"
 ARGOCD_NAMESPACE="argocd"
 CERT_MANAGER_VERSION="v1.21.3"
 
